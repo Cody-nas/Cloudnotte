@@ -9,6 +9,7 @@ import {
   Check,
   X,
   AlertCircle,
+  ArrowRight,
 } from "lucide-react";
 import image from "../assets/Whisk_07.jpg";
 
@@ -114,7 +115,7 @@ export default function AccountCreationForm() {
         phoneNumber: formData.phoneNumber,
         referralCode: formData.referralCode || null,
       };
-      console.log("Input data being sent:", inputData); // Debug: Log the exact input
+      console.log("Input data being sent:", inputData);
       try {
         console.log("No validation errors, sending request...");
         const response = await fetch(
@@ -153,9 +154,7 @@ export default function AccountCreationForm() {
           });
         } else {
           console.log("Form submitted successfully:", result.data.createUser);
-          setErrors({}); // Clear errors on success
-          // Optionally redirect or show success message
-          // window.location.href = "/login";
+          setErrors({});
         }
       } catch (error) {
         console.error("Network Error:", error);
@@ -207,36 +206,40 @@ export default function AccountCreationForm() {
   const strengthLabels = ["", "Very Weak", "Weak", "Fair", "Good", "Strong"];
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
+    <div className="h-screen flex flex-col lg:flex-row bg-gray-50 overflow-hidden">
       {/* Left side - Form */}
-      <div className="w-full lg:w-1/2 bg-gray-50 flex items-center justify-center p-4">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4 lg:p-8">
         <div className="w-full max-w-md">
-          <div className="mb-4">
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-1">
-              CREATE AN ACCOUNT
+          <div className="mb-4 text-center lg:text-left">
+            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-1">
+              Create Your Account
             </h1>
-            <p className="text-sm text-gray-600">
-              Get Started Absolutely Free!
+            <p className="text-xs text-gray-600">
+              Join thousands of learners and educators
             </p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-lg p-4 space-y-4">
+          <div className="bg-white rounded-lg shadow-sm p-4 space-y-3 border border-gray-100">
             {/* Form-level error */}
             {errors.form && (
-              <p className="text-xs text-red-600 flex items-center">
-                <AlertCircle className="h-3 w-3 mr-1" />
-                {errors.form}
-              </p>
+              <div className="bg-red-50 border-l-4 border-red-500 p-2 rounded">
+                <p className="text-xs text-red-700 flex items-center">
+                  <AlertCircle className="h-3 w-3 mr-1 flex-shrink-0" />
+                  {errors.form}
+                </p>
+              </div>
             )}
 
             {/* Name Fields */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-gray-700">
                   First Name *
                 </label>
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <User className="h-3 w-3 text-gray-400" />
+                  </div>
                   <input
                     type="text"
                     name="firstName"
@@ -247,29 +250,31 @@ export default function AccountCreationForm() {
                     className={getInputClasses("firstName")}
                   />
                   {touched.firstName && (
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       {errors.firstName ? (
-                        <X className="h-4 w-4 text-red-400" />
+                        <X className="h-3 w-3 text-red-500" />
                       ) : formData.firstName ? (
-                        <Check className="h-4 w-4 text-green-400" />
+                        <Check className="h-3 w-3 text-green-500" />
                       ) : null}
                     </div>
                   )}
                 </div>
                 {errors.firstName && touched.firstName && (
-                  <p className="mt-1 text-xs text-red-600 flex items-center">
-                    <AlertCircle className="h-3 w-3 mr-1" />
+                  <p className="mt-1 text-xs text-red-600 flex items-start">
+                    <AlertCircle className="h-2.5 w-2.5 mr-1 mt-0.5 flex-shrink-0" />
                     {errors.firstName}
                   </p>
                 )}
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-gray-700">
                   Last Name *
                 </label>
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <User className="h-3 w-3 text-gray-400" />
+                  </div>
                   <input
                     type="text"
                     name="lastName"
@@ -280,18 +285,18 @@ export default function AccountCreationForm() {
                     className={getInputClasses("lastName")}
                   />
                   {touched.lastName && (
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       {errors.lastName ? (
-                        <X className="h-4 w-4 text-red-400" />
+                        <X className="h-3 w-3 text-red-500" />
                       ) : formData.lastName ? (
-                        <Check className="h-4 w-4 text-green-400" />
+                        <Check className="h-3 w-3 text-green-500" />
                       ) : null}
                     </div>
                   )}
                 </div>
                 {errors.lastName && touched.lastName && (
-                  <p className="mt-1 text-xs text-red-600 flex items-center">
-                    <AlertCircle className="h-3 w-3 mr-1" />
+                  <p className="mt-1 text-xs text-red-600 flex items-start">
+                    <AlertCircle className="h-2.5 w-2.5 mr-1 mt-0.5 flex-shrink-0" />
                     {errors.lastName}
                   </p>
                 )}
@@ -299,46 +304,50 @@ export default function AccountCreationForm() {
             </div>
 
             {/* Email */}
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-700">
                 Email Address *
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail className="h-3 w-3 text-gray-400" />
+                </div>
                 <input
                   type="email"
                   name="email"
-                  placeholder="Enter your email address"
+                  placeholder="Enter your email"
                   value={formData.email}
                   onChange={handleInputChange}
                   onBlur={handleBlur}
                   className={getInputClasses("email")}
                 />
                 {touched.email && (
-                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                     {errors.email ? (
-                      <X className="h-4 w-4 text-red-400" />
+                      <X className="h-3 w-3 text-red-500" />
                     ) : formData.email ? (
-                      <Check className="h-4 w-4 text-green-400" />
+                      <Check className="h-3 w-3 text-green-500" />
                     ) : null}
                   </div>
                 )}
               </div>
               {errors.email && touched.email && (
-                <p className="mt-1 text-xs text-red-600 flex items-center">
-                  <AlertCircle className="h-3 w-3 mr-1" />
+                <p className="mt-1 text-xs text-red-600 flex items-start">
+                  <AlertCircle className="h-2.5 w-2.5 mr-1 mt-0.5 flex-shrink-0" />
                   {errors.email}
                 </p>
               )}
             </div>
 
             {/* Phone Number */}
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-700">
                 Phone Number *
               </label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Phone className="h-3 w-3 text-gray-400" />
+                </div>
                 <input
                   type="tel"
                   name="phoneNumber"
@@ -349,18 +358,18 @@ export default function AccountCreationForm() {
                   className={getInputClasses("phoneNumber")}
                 />
                 {touched.phoneNumber && (
-                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                     {errors.phoneNumber ? (
-                      <X className="h-4 w-4 text-red-400" />
+                      <X className="h-3 w-3 text-red-500" />
                     ) : formData.phoneNumber ? (
-                      <Check className="h-4 w-4 text-green-400" />
+                      <Check className="h-3 w-3 text-green-500" />
                     ) : null}
                   </div>
                 )}
               </div>
               {errors.phoneNumber && touched.phoneNumber && (
-                <p className="mt-1 text-xs text-red-600 flex items-center">
-                  <AlertCircle className="h-3 w-3 mr-1" />
+                <p className="mt-1 text-xs text-red-600 flex items-start">
+                  <AlertCircle className="h-2.5 w-2.5 mr-1 mt-0.5 flex-shrink-0" />
                   {errors.phoneNumber}
                 </p>
               )}
@@ -370,16 +379,18 @@ export default function AccountCreationForm() {
             </div>
 
             {/* Password */}
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-700">
                 Password *
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-3 w-3 text-gray-400" />
+                </div>
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
-                  placeholder="Create a strong password"
+                  placeholder="Create a password"
                   value={formData.password}
                   onChange={handleInputChange}
                   onBlur={handleBlur}
@@ -388,12 +399,12 @@ export default function AccountCreationForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 hover:bg-gray-100 rounded p-1 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-gray-50 rounded-r-lg transition-colors"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4 text-gray-400" />
+                    <EyeOff className="h-3 w-3 text-gray-400 hover:text-gray-600" />
                   ) : (
-                    <Eye className="h-4 w-4 text-gray-400" />
+                    <Eye className="h-3 w-3 text-gray-400 hover:text-gray-600" />
                   )}
                 </button>
               </div>
@@ -403,46 +414,56 @@ export default function AccountCreationForm() {
                     {[...Array(5)].map((_, i) => (
                       <div
                         key={i}
-                        className={`h-1 flex-1 rounded ${
+                        className={`h-1 flex-1 rounded-full ${
                           i < passwordStrength
                             ? strengthColors[passwordStrength]
                             : "bg-gray-200"
-                        } transition-colors duration-200`}
+                        } transition-all duration-300`}
                       />
                     ))}
                   </div>
-                  <p
-                    className={`text-xs ${
-                      passwordStrength >= 4
-                        ? "text-green-600"
-                        : passwordStrength >= 3
-                        ? "text-yellow-600"
-                        : "text-red-600"
-                    }`}
-                  >
-                    {strengthLabels[passwordStrength]}
-                  </p>
+                  <div className="flex justify-between items-center">
+                    <p
+                      className={`text-xs font-medium ${
+                        passwordStrength >= 4
+                          ? "text-green-600"
+                          : passwordStrength >= 3
+                          ? "text-yellow-600"
+                          : "text-red-600"
+                      }`}
+                    >
+                      {strengthLabels[passwordStrength]}
+                    </p>
+                    {passwordStrength >= 3 && (
+                      <p className="text-xs text-green-600 flex items-center">
+                        <Check className="h-2.5 w-2.5 mr-1" />
+                        Meets requirements
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
               {errors.password && touched.password && (
-                <p className="mt-1 text-xs text-red-600 flex items-center">
-                  <AlertCircle className="h-3 w-3 mr-1" />
+                <p className="mt-1 text-xs text-red-600 flex items-start">
+                  <AlertCircle className="h-2.5 w-2.5 mr-1 mt-0.5 flex-shrink-0" />
                   {errors.password}
                 </p>
               )}
             </div>
 
             {/* Confirm Password */}
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-700">
                 Confirm Password *
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-3 w-3 text-gray-400" />
+                </div>
                 <input
                   type={showConfirmPassword ? "text" : "password"}
                   name="confirmPassword"
-                  placeholder="Confirm your password"
+                  placeholder="Confirm password"
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
                   onBlur={handleBlur}
@@ -451,39 +472,41 @@ export default function AccountCreationForm() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 hover:bg-gray-100 rounded p-1 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-gray-50 rounded-r-lg transition-colors"
                 >
                   {showConfirmPassword ? (
-                    <EyeOff className="h-4 w-4 text-gray-400" />
+                    <EyeOff className="h-3 w-3 text-gray-400 hover:text-gray-600" />
                   ) : (
-                    <Eye className="h-4 w-4 text-gray-400" />
+                    <Eye className="h-3 w-3 text-gray-400 hover:text-gray-600" />
                   )}
                 </button>
               </div>
               {errors.confirmPassword && touched.confirmPassword && (
-                <p className="mt-1 text-xs text-red-600 flex items-center">
-                  <AlertCircle className="h-3 w-3 mr-1" />
+                <p className="mt-1 text-xs text-red-600 flex items-start">
+                  <AlertCircle className="h-2.5 w-2.5 mr-1 mt-0.5 flex-shrink-0" />
                   {errors.confirmPassword}
                 </p>
               )}
             </div>
 
             {/* Referral Code */}
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-700">
                 Referral Code (Optional)
               </label>
               <p className="text-xs text-gray-500 mb-1">
                 Enter the username of the person who referred you
               </p>
-              <input
-                type="text"
-                name="referralCode"
-                placeholder="Enter referral code"
-                value={formData.referralCode}
-                onChange={handleInputChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg hover:border-gray-400 focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition-all duration-200"
-              />
+              <div className="relative">
+                <input
+                  type="text"
+                  name="referralCode"
+                  placeholder="Enter referral code"
+                  value={formData.referralCode}
+                  onChange={handleInputChange}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg hover:border-gray-400 focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none transition-all duration-200"
+                />
+              </div>
             </div>
 
             {/* Submit Button */}
@@ -491,26 +514,32 @@ export default function AccountCreationForm() {
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-[1.02] disabled:scale-100 shadow hover:shadow-md disabled:shadow"
+              className="w-full group relative overflow-hidden bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] disabled:scale-100 shadow hover:shadow-md disabled:shadow text-xs"
             >
-              {isSubmitting ? (
-                <div className="flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                  Creating Account...
-                </div>
-              ) : (
-                "Create Your Account"
-              )}
+              <span className="relative z-10 flex items-center justify-center">
+                {isSubmitting ? (
+                  <>
+                    <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-white mr-2"></div>
+                    Creating Account...
+                  </>
+                ) : (
+                  <>
+                    Create Your Account
+                    <ArrowRight className="ml-2 h-2.5 w-2.5 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
+              </span>
+              <span className="absolute inset-0 bg-gradient-to-r from-blue-700 to-purple-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
             </button>
 
             {/* Login Link */}
-            <p className="text-center text-xs text-gray-600 mt-4">
-              Already have an account on Cloudnote?{" "}
+            <p className="text-center text-xs text-gray-600 mt-3">
+              Already have an account?{" "}
               <a
                 href="/"
-                className="text-blue-600 hover:text-blue-700 font-semibold hover:underline transition-colors"
+                className="text-blue-600 hover:text-blue-700 font-medium hover:underline transition-colors"
               >
-                Login
+                Sign in here
               </a>
             </p>
           </div>
@@ -522,17 +551,32 @@ export default function AccountCreationForm() {
         <img
           src={image}
           alt="Learning platform illustration"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0  bg-opacity-80 flex items-center justify-center">
-          <div className="text-center  text-white p-6 max-w-md">
-            <h2 className="text-3xl font-bold mb-4 leading-tight">
-              Learning Made Easier & Accessible
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/50 flex items-end pb-8 justify-center">
+          <div className="text-center text-white p-4 max-w-md">
+            <h2 className="text-2xl font-bold mb-2 leading-tight">
+              Transform Your Learning
             </h2>
-            <p className="text-lg text-gray-200 leading-relaxed">
-              Digitalized assignments, timetable and stay connected with
-              classmates
+            <p className="text-xs text-gray-200 leading-relaxed mb-3">
+              Access digital assignments, manage your timetable, and collaborate
+              with classmates.
             </p>
+            <div className="flex items-center justify-center space-x-2">
+              <div className="flex -space-x-1.5">
+                {[1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="h-6 w-6 rounded-full bg-white/20 border border-white flex items-center justify-center text-xs font-medium"
+                  >
+                    {i === 1 ? "A" : i === 2 ? "B" : "C"}
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-gray-200">
+                Join <span className="font-bold">10,000+</span> learners
+              </p>
+            </div>
           </div>
         </div>
       </div>
